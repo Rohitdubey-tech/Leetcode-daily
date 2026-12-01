@@ -2,7 +2,7 @@ class Solution {
 public:
     vector<int> majorityElement(vector<int>& nums) {
         int candidate1 = 0;
-        int candidate2 = 1;
+        int candidate2 = 0;
         int count1 = 0;
         int count2 = 0;
         for(int num : nums){
@@ -28,16 +28,20 @@ public:
         count1 = 0;
         count2 = 0;
         for(int num : nums){
-            if(num == candidate1) count1++;
-            if(num == candidate2) count2++;
+            if(num == candidate1){
+                count1++;
+            }
+            if(num == candidate2){
+                count2++;
+            }
         }
-        vector<int>ans;
-        if(count1 > nums.size()/3) {
-            ans.push_back(candidate1);
+        vector<int>result;
+        if(count1 > nums.size()/3){
+            result.push_back(candidate1);
         }
-        if(count2 > nums.size()/3){
-            ans.push_back(candidate2);
+        if(count2 > nums.size()/3 && candidate1 != candidate2){
+            result.push_back(candidate2);
         }
-        return ans;
+        return result;
     }
 };
