@@ -4,11 +4,12 @@ public:
         vector<vector<int>>ans;
         sort(intervals.begin(), intervals.end());
         ans.push_back(intervals[0]);
-        for(int i=1; i<intervals.size(); i++){
-            if(ans.back()[1] >= intervals[i][0]){
-                ans.back()[1] = max(ans.back()[1], intervals[i][1]);
-            }else{
-            ans.push_back(intervals[i]);
+        for(auto interval : intervals){
+            if(ans.back()[1] >= interval[0]){
+                ans.back()[1] = max(ans.back()[1], interval[1]);
+            }
+            else{
+                ans.push_back(interval);
             }
         }
         return ans;
