@@ -1,15 +1,13 @@
 class Solution {
 public:
     int findDuplicate(vector<int>& nums) {
-        unordered_map<int,int>mp;
-        for(int num : nums){
-            mp[num]++;
+       unordered_set<int>st;
+       for(int num : nums){
+        if(st.find(num) != st.end()){
+            return num;
         }
-        for(auto& it : mp){
-            if(it.second > 1){
-                return it.first;
-            }
-        }
-        return -1;
+        st.insert(num);
+       } 
+       return -1;
     }
 };
