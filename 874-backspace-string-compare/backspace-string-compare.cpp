@@ -5,13 +5,13 @@ public:
         stack<char>st2;
         for(char c : s){
             if(c == '#'){
-                if(!st1.empty()){
-                    st1.pop();
-                }
+            if(!st1.empty()){
+                st1.pop();
             }
-            else{
-                st1.push(c);
-            }
+        }
+        else{
+            st1.push(c);
+        }
         }
         for(char c : t){
             if(c == '#'){
@@ -21,8 +21,8 @@ public:
             }
             else{
                 st2.push(c);
-                }
             }
-            return st1 == st2;
+        }
+        return st1 == st2;
     }
 };
