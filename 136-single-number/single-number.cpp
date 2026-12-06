@@ -1,10 +1,12 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        int ans = 0;
-        for(int i=0; i<nums.size(); i++){
-            ans = ans ^ nums[i];
+        int res = 0;
+
+        for (int n : nums) {
+            res ^= n;
         }
-        return ans;
+
+        return res;        
     }
 };
