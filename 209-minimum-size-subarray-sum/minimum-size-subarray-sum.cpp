@@ -1,17 +1,18 @@
 class Solution {
 public:
     int minSubArrayLen(int target, vector<int>& nums) {
+        int n = nums.size();
+        int sum = 0;
+        int minlen = INT_MAX;;
         int left = 0;
-        int minLength = INT_MAX;
-        int sum=0;
-        for(int right =0; right<nums.size(); right++){
+        for(int right = 0; right < nums.size(); right++){
             sum += nums[right];
-            while(sum >=target){
-                minLength = min(minLength, right-left+1);
+            while(sum >= target){
+                minlen = min(minlen, right-left+1);
                 sum -= nums[left];
                 left++;
             }
         }
-        return minLength == INT_MAX ? 0 : minLength;
+        return minlen == INT_MAX ? 0 : minlen;
     }
 };
