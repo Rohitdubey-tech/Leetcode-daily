@@ -1,19 +1,19 @@
 class Solution {
- public:
-  int maxFrequency(vector<int>& nums, int k) {
-    int ans = 0;
-    long sum = 0;
-
-    ranges::sort(nums);
-
-    for (int l = 0, r = 0; r < nums.size(); ++r) {
-      sum += nums[r];
-      while (sum + k < static_cast<long>(nums[r]) * (r - l + 1))
-        sum -= nums[l++];
-      ans = max(ans, r - l + 1);
+public:
+    int maxFrequency(vector<int>& nums, int k) {
+        sort(nums.begin(), nums.end());
+        int n = nums.size();
+        long long sum = 0;
+        int left = 0;
+        int ans = 1;
+        for(int right =0; right<n; right++){
+            sum += nums[right];
+            while(1LL * nums[right] * (right-left+1) - sum > k){
+                sum -= nums[left];
+                left++;
+            }
+            ans = max(ans, right-left+1);
+        }
+        return ans;
     }
-
-    return ans;
-  }
 };
-
