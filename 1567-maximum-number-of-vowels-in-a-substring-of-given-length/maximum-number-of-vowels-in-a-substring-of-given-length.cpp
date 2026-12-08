@@ -1,21 +1,23 @@
 class Solution {
 public:
     int maxVowels(string s, int k) {
-        int ans = 0;
+        int left = 0;
         int count = 0;
-        for(int i=0; i<s.size(); i++){
-            if(s[i]=='a' || s[i]=='e' ||s[i]=='i' || s[i]=='o' || s[i]=='u'){
+        int maxVowels = 0;
+        for(int right = 0; right<s.size(); right++){
+            if(s[right]=='a' || s[right]=='e' || s[right] =='i' || s[right] == 'o' || s[right]=='u'){
                 count++;
             }
-            if(i >= k){
-                if(s[i-k] == 'a' ||s[i-k] == 'e' || s[i-k]=='i' || s[i-k] == 'o' || s[i-k] == 'u'){
+            if(right-left+1 > k ){
+                if(s[left]=='a' || s[left]== 'e' || s[left]== 'i' || s[left]== 'o' || s[left]== 'u'){
                     count--;
                 }
+                left++;
             }
-            if(i >= k-1){
-                ans = max(ans, count);
+            if(right-left+1 ==k){
+                maxVowels = max(maxVowels, count);
             }
         }
-        return ans;
+        return maxVowels;
     }
 };
