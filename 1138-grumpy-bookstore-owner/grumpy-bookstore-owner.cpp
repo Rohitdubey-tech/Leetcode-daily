@@ -6,7 +6,7 @@ public:
         int windowSum = 0;
         int maxExtra = 0;
         for(int i=0; i<n; i++){
-            if(grumpy[i] == 0){
+            if(grumpy[i]==0){
                 satisfied += customers[i];
             }
         }
