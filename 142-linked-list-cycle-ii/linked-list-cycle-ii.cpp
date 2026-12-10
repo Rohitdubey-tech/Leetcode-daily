@@ -14,8 +14,8 @@ public:
         while(fast && fast->next){
             slow = slow->next;
             fast = fast->next->next;
-            ListNode* entry = head;
             if(slow == fast){
+                ListNode* entry = head;
                 while(slow != entry){
                     slow = slow->next;
                     entry = entry->next;
