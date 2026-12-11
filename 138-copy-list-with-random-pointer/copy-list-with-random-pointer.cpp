@@ -17,18 +17,20 @@ public:
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
-        map<Node*, Node*> m;
-        Node* ptr = head;
-        while (ptr) {
-            m[ptr] =new Node(ptr->val);
-            ptr = ptr->next;
+        if(head == NULL) return NULL;
+        unordered_map<Node*, Node*>mp;
+        Node* curr = head;
+        while(curr){
+            mp[curr] = new Node(curr->val);
+            curr = curr->next;
         }
-        ptr = head;
-        while (ptr) {
-            m[ptr]->next = m[ptr->next];
-            m[ptr]->random = m[ptr->random];
-            ptr = ptr->next;
+        curr = head;
+        while(curr){
+        mp[curr]->next = mp[curr->next];
+        mp[curr]->random = mp[curr->random];
+        curr = curr->next;
         }
-        return m[head];
+        return mp[head];
     }
+
 };
