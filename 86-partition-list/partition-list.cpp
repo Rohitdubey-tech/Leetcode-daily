@@ -13,20 +13,19 @@ public:
     ListNode* partition(ListNode* head, int x) {
         ListNode* smallDummy = new ListNode(0);
         ListNode* largeDummy = new ListNode(0);
-
         ListNode* small = smallDummy;
         ListNode* large = largeDummy;
-
         while(head){
             if(head->val < x){
                 small->next = head;
                 small = small->next;
+                head = head->next;
             }
             else{
                 large->next = head;
                 large = large->next;
+                head = head->next;
             }
-            head = head->next;
         }
         large->next = NULL;
         small->next = largeDummy->next;
