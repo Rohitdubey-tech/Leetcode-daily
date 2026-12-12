@@ -1,32 +1,40 @@
-/*
-// Definition for a Node.
-class Node {
-public:
-    int val;
-    Node* prev;
-    Node* next;
-    Node* child;
-};
-*/
-
 class Solution {
 public:
     Node* flatten(Node* head) {
-	for (Node* curr = head; curr; curr = curr->next)
-	{
-		if (curr->child)
-		{
-			Node* next = curr->next;
-			curr->next = curr->child;
-			curr->next->prev = curr;
-			curr->child = NULL;
-			Node* p = curr->next;
-			while (p->next) p = p->next;
-			p->next = next;
-			if (next) next->prev = p;
-		}
-	}
-	return head;
+        if(head == NULL) return head;
+        flattenTail(head);
+        return head;
+    }
 
+    Node* flattenTail(Node* head) {
+        Node* curr = head;
+        Node* tail = head;
+
+        while(curr != NULL) {
+            Node* nextNode = curr->next;
+
+            if(curr->child != NULL) {
+                Node* childHead = curr->child;
+                Node* childTail = flattenTail(childHead);
+
+                curr->next = childHead;
+                childHead->prev = curr;
+                curr->child = NULL;
+
+                if(nextNode != NULL) {
+                    childTail->next = nextNode;
+                    nextNode->prev = childTail;
+                }
+
+                tail = childTail;
+            }
+            else {
+                tail = curr;
+            }
+
+            curr = curr->next;
+        }
+
+        return tail;
     }
 };
