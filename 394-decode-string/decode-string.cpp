@@ -3,13 +3,13 @@ public:
     string decodeString(string s) {
         stack<int>numStack;
         stack<string>strStack;
-        string curr = "";
         int num = 0;
+        string curr = "";
         for(char c : s){
             if(isdigit(c)){
-                num = num * 10 + ( c- '0');
+                num = num * 10 + (c - '0');
             }
-            else if(c == '['){
+            else if(c =='['){
                 numStack.push(num);
                 strStack.push(curr);
                 num = 0;
