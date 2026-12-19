@@ -1,37 +1,33 @@
 class Solution {
 public:
     int calculate(string s) {
-        stack<long long> nums;
-        stack<int> ops;
-        long long num = 0;
-        long long rst = 0;
+        long long int sum = 0;
         int sign = 1;
-
-        for (char c : s) {
-            if (isdigit(c)) {
-                num = num * 10 + (c - '0');
+        stack<pair<int, int>>st;
+        for(int i=0; i<s.size(); i++){
+            if(isdigit(s[i])){
+                long long int num = 0;
+                while(i< s.size() && isdigit(s[i])){
+                    num = num * 10 + (s[i]-'0');
+                    i++;
+                }
+                i--;
+                sum += num * sign;
+                sign = 1;
             }
-            else {
-                rst += sign * num;
-                num = 0;
-
-                if (c == '+') sign = 1;
-                else if (c == '-') sign = -1;
-                else if (c == '(') {
-                    nums.push(rst);
-                    ops.push(sign);
-                    rst = 0;
-                    sign = 1;
-                }
-                else if (c == ')' && ops.size()) {
-                    rst = ops.top() * rst + nums.top();
-                    ops.pop();
-                    nums.pop();
-                }
+            else if(s[i] == '('){
+                st.push({sum, sign});
+                sum = 0;
+                sign = 1;
+            }
+            else if(s[i]==')'){
+                sum = st.top().first + (st.top().second* sum);
+                st.pop();
+            }
+            else if(s[i]=='-'){
+                sign = -1 * sign;
             }
         }
-
-        rst += sign * num;
-        return static_cast<int>(rst);
+        return sum;
     }
 };
