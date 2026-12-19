@@ -9,6 +9,7 @@ public:
             if (rest.empty())
                 return true;
         }
+
         return false;
     }
 };
