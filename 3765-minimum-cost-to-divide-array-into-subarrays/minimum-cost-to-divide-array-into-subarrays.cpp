@@ -1,43 +1,39 @@
- class Solution {
+class Solution {
+    #define ll long long
 public:
-    long long dp[1001];
-    
-    long long recursion(int start, int n, vector<long long> &prefSum, vector<long long> &suffCosts, int k) {
-        if(start == n) return 0;
-        
-        if(dp[start] != -1) {
-            return dp[start];
+    long long minimumCost(vector<int>& nums, vector<int>& cost, int k) {
+        ll n = nums.size();
+
+        vector<ll> pre(n+1), prec(n+1), dp(n+1, 1e18);
+        for(int i=0; i<n; i++) {
+            pre[i+1] = pre[i] + nums[i];
+            prec[i+1] = prec[i] + cost[i];
         }
-        
-        long long ans = LLONG_MAX;
-        for(int end = start; end < n; end++) {
-            long long sumTillPos = prefSum[end];
-            long long suffCost = suffCosts[start];
-            long long subarrayCost = suffCosts[start] - (end + 1 < n ? suffCosts[end + 1] : 0);
-            long long cost = prefSum[end] * subarrayCost + k * suffCost;
-            
-            ans = min(ans, cost + recursion(end + 1, n, prefSum, suffCosts, k));
+
+        dp[0] = 0;
+        // EXPLANATION : SCROLL DOWN (AT THE BOTTOM);
+        for(int i=1; i<=n; i++) {
+            for(int j=0; j<i; j++) {
+                dp[i] = min(dp[i], dp[j] + pre[i] * (prec[i] - prec[j]) + k * (prec[n] - prec[j]));
+            }
         }
-        
-        return dp[start] = ans;
-    } 
-    
-    long long minimumCost(vector<int> &nums, vector<int> &cost, int k) {
-        int n = nums.size();
-        
-        vector<long long> prefSum(n), suffCosts(n);
-        
-        prefSum[0] = nums[0];
-        for(int i = 1; i < n; i++) {
-            prefSum[i] = prefSum[i - 1] + nums[i];
-        }
-        
-        suffCosts[n - 1] = cost[n - 1];
-        for(int i = n - 2; i >= 0; i--) {
-            suffCosts[i] = suffCosts[i + 1] + cost[i];
-        }
-        
-        memset(dp, -1, sizeof(dp));
-        return recursion(0, n, prefSum, suffCosts, k);
+
+        return dp[n];
     }
 };
+
+        // dp[i] = min cost to split the first i elements;
+        // suppose current subarray is [j+1, ...,i];
+        // dp[i] = (0 <= j < i)min(prev cost + current subarray cost)
+        // dp[i] = (0 <= j < i) min(dp[j] + (pre[i] + k*COUNT) * (prec[i] - prec[j]));
+        // But here, we don't have COUNT, for that we have to add another state to DP, but also we can eliminate that state from DP by doing some MATH..
+        // see, When we add the current subarray, we can distribute the k contribution across all previous subarrays and the current one.
+        // Now, Instead of handling K * COUNT separately, distribute K across all subarrays.
+        // suppose the array has 3 subarray and their costs are W1, W2 and W3..
+        // total contri is K * (1*W1 + 2*W2 + 3*W3);
+        // basically, K * ((W1 + W2 + W3) + (W2 + W3) + (W3));
+        // So each subarray starting at j contributes K * (prec[n] - prec[j]);
+        // so for subarray we can write K * (prec[n] - prec[j]);
+        // So final formula is :
+        // dp[i] = (0 <= j < i) min(dp[j] + pre[i] * (prec[i] - prec[j]) + K * (prec[n] - prec[j]))
+        // That's IT.... EASY, RIGHT..?😂😁
