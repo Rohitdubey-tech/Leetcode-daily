@@ -1,57 +1,48 @@
 class Solution {
 public:
-    string a, b;
-    int n, m;
-    vector<char> memo;
-
     bool possiblyEquals(string s1, string s2) {
-        a = s1;
-        b = s2;
-        n = a.size();
-        m = b.size();
-        memo.assign((n + 1) * (m + 1) * 2000, 0);
+        int n = s1.size(), m = s2.size();
+        unordered_map<long long, bool> memo;
+        auto key = [](int i, int j, int d) {
+            return ((long long)i << 40) | ((long long)j << 20) | (unsigned int)(d + 1000);
+        };
+        function<bool(int, int, int)> dfs = [&](int i, int j, int diff) -> bool {
+            if (i == n && j == m) return diff == 0;
+            long long k = key(i, j, diff);
+            if (memo.count(k)) return memo[k];
+            bool res = false;
+            if (diff >= 0 && j < m) {
+                if (isdigit(s2[j])) {
+                    int num = 0;
+                    for (int t = j; t < m && isdigit(s2[t]); ++t) {
+                        num = num * 10 + (s2[t] - '0');
+                        if (dfs(i, t + 1, diff - num)) {
+                            res = true;
+                            break;
+                        }
+                    }
+                } else {
+                    if (diff > 0) res = dfs(i, j + 1, diff - 1);
+                    else if (i < n && !isdigit(s1[i]) && s1[i] == s2[j]) res = dfs(i + 1, j + 1, 0);
+                }
+            }
+            if (!res && diff <= 0 && i < n) {
+                if (isdigit(s1[i])) {
+                    int num = 0;
+                    for (int t = i; t < n && isdigit(s1[t]); ++t) {
+                        num = num * 10 + (s1[t] - '0');
+                        if (dfs(t + 1, j, diff + num)) {
+                            res = true;
+                            break;
+                        }
+                    }
+                } else {
+                    if (diff < 0) res = dfs(i + 1, j, diff + 1);
+                    else if (j < m && !isdigit(s2[j]) && s1[i] == s2[j]) res = dfs(i + 1, j + 1, 0);
+                }
+            }
+            return memo[k] = res;
+        };
         return dfs(0, 0, 0);
-    }
-
-    bool dfs(int i, int j, int d) {
-        if (i == n && j == m) return d == 0;
-        int idx = (i * (m + 1) + j) * 2000 + d + 1000;
-        if (memo[idx]) return memo[idx] == 1;
-        bool res = false;
-        if (d == 0) {
-            if (i < n && isdigit(a[i])) res = expandA(i, j, d);
-            else if (j < m && isdigit(b[j])) res = expandB(i, j, d);
-            else if (i < n && j < m && a[i] == b[j]) res = dfs(i + 1, j + 1, 0);
-        } else if (d > 0) {
-            if (j < m) {
-                if (isdigit(b[j])) res = expandB(i, j, d);
-                else res = dfs(i, j + 1, d - 1);
-            }
-        } else {
-            if (i < n) {
-                if (isdigit(a[i])) res = expandA(i, j, d);
-                else res = dfs(i + 1, j, d + 1);
-            }
-        }
-        memo[idx] = res ? 1 : 2;
-        return res;
-    }
-
-    bool expandA(int i, int j, int d) {
-        int num = 0;
-        for (int k = i; k < n && k < i + 3 && isdigit(a[k]); k++) {
-            num = num * 10 + (a[k] - '0');
-            if (dfs(k + 1, j, d + num)) return true;
-        }
-        return false;
-    }
-
-    bool expandB(int i, int j, int d) {
-        int num = 0;
-        for (int k = j; k < m && k < j + 3 && isdigit(b[k]); k++) {
-            num = num * 10 + (b[k] - '0');
-            if (dfs(i, k + 1, d - num)) return true;
-        }
-        return false;
     }
 };
