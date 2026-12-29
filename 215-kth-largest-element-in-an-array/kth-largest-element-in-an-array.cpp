@@ -4,7 +4,7 @@ public:
         priority_queue<int, vector<int>, greater<int>>pq;
         for(int num : nums){
             pq.push(num);
-            while(pq.size() > k){
+            if(pq.size()>k){
                 pq.pop();
             }
         }
